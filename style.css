@@ -7,3 +7,160 @@
 .replay{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);border:1px solid #ff6ab5;border-radius:999px;color:#ffd8eb;background:rgba(35,9,27,.72);padding:11px 20px;font-size:14px;cursor:pointer;backdrop-filter:blur(8px)}
 .replay:hover{background:rgba(255,22,136,.25)}@keyframes pop{0%{transform:scale(.45);opacity:0}55%{transform:scale(1.12);opacity:1}100%{transform:scale(1);opacity:1}}
 @keyframes reveal{from{transform:scale(.75);opacity:0;filter:blur(10px)}to{transform:scale(1);opacity:1;filter:blur(0)}}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #080308;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+
+.screen {
+    height: 100vh;
+    width: 100%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: radial-gradient(
+        circle,
+        #26051c 0%,
+        #10020d 50%,
+        #050105 100%
+    );
+}
+
+#matrix {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.glow {
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    background: #ff1680;
+    filter: blur(130px);
+    opacity: 0.2;
+    border-radius: 50%;
+    z-index: 2;
+}
+
+.message {
+    position: relative;
+    z-index: 3;
+    text-align: center;
+    color: white;
+}
+
+.countdown {
+    font-size: 75px;
+    font-weight: bold;
+    color: #ff69b4;
+    text-shadow: 0 0 25px #ff1493;
+    margin-bottom: 15px;
+}
+
+.heart {
+    font-size: 150px;
+    color: #ff69b4;
+    text-shadow:
+        0 0 10px #ff69b4,
+        0 0 30px #ff1493,
+        0 0 60px #ff1493;
+    animation: heartbeat 1s infinite;
+    line-height: 1.2;
+}
+
+.birthday {
+    font-size: clamp(28px, 6vw, 65px);
+    letter-spacing: 5px;
+    color: #ffb6d9;
+    text-shadow:
+        0 0 10px #ff1493,
+        0 0 30px #ff1493;
+    opacity: 0;
+    transform: translateY(25px);
+    transition: 1s ease;
+}
+
+.birthday.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.subtitle {
+    font-size: 17px;
+    margin-top: 18px;
+    color: #ffc9e3;
+    letter-spacing: 2px;
+    opacity: 0;
+    transition: 1.5s ease;
+}
+
+.subtitle.show {
+    opacity: 1;
+}
+
+.replay {
+    position: absolute;
+    z-index: 5;
+    bottom: 35px;
+    padding: 13px 25px;
+    border: 1px solid #ff69b4;
+    border-radius: 30px;
+    background: rgba(255, 20, 147, 0.12);
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.replay:hover {
+    background: #ff1493;
+    box-shadow: 0 0 20px #ff1493;
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    25% {
+        transform: scale(1.12);
+    }
+
+    50% {
+        transform: scale(1);
+    }
+
+    75% {
+        transform: scale(1.18);
+    }
+}
+
+@media(max-width: 600px) {
+    .heart {
+        font-size: 110px;
+    }
+
+    .countdown {
+        font-size: 60px;
+    }
+
+    .subtitle {
+        font-size: 13px;
+    }
+
+    .birthday {
+        letter-spacing: 2px;
+    }
+}
