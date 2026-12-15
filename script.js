@@ -11,3 +11,113 @@ function startCountdown(){clearInterval(countdownTimer);birthdayEl.style.display
 function show(){countdownEl.textContent=n;countdownEl.style.animation="none";void countdownEl.offsetWidth;countdownEl.style.animation="pop .85s ease both"}
 show();countdownTimer=setInterval(()=>{n--;if(n>0)show();else{clearInterval(countdownTimer);countdownEl.style.display="none";birthdayEl.style.display="block";subtitleEl.style.display="block"}},1000)}
 document.getElementById("replay").addEventListener("click",startCountdown);startCountdown();
+const canvas = document.getElementById("matrix");
+const ctx = canvas.getContext("2d");
+
+let width, height;
+let columns;
+let drops = [];
+
+const letters = "HAPPYBIRTHDAYILOVEYOU0123456789";
+
+function resizeCanvas() {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+
+    columns = Math.floor(width / 12);
+
+    drops = Array(columns).fill(1).map(() =>
+        Math.random() * -100
+    );
+}
+
+resizeCanvas();
+
+window.addEventListener("resize", resizeCanvas);
+
+function drawMatrix() {
+
+    ctx.fillStyle = "rgba(5, 1, 5, 0.12)";
+    ctx.fillRect(0, 0, width, height);
+
+    ctx.font = "bold 11px monospace";
+
+    for (let i = 0; i < drops.length; i++) {
+
+        const letter = letters[
+            Math.floor(Math.random() * letters.length)
+        ];
+
+        const x = i * 12;
+        const y = drops[i] * 13;
+
+        ctx.fillStyle = Math.random() > 0.5
+            ? "#ff69a9"
+            : "#ff1493";
+
+        ctx.shadowBlur = 8;
+        ctx.shadowColor = "#ff1493";
+
+        ctx.fillText(letter, x, y);
+
+        ctx.shadowBlur = 0;
+
+        if (y > height && Math.random() > 0.975) {
+            drops[i] = 0;
+        }
+
+        drops[i]++;
+    }
+
+    requestAnimationFrame(drawMatrix);
+}
+
+drawMatrix();
+
+
+// Birthday Countdown
+
+const countdown = document.getElementById("countdown");
+const birthday = document.getElementById("birthday");
+const subtitle = document.getElementById("subtitle");
+const replay = document.getElementById("replay");
+
+let timer;
+
+function startCountdown() {
+
+    clearInterval(timer);
+
+    let number = 3;
+
+    countdown.style.display = "block";
+    birthday.classList.remove("show");
+    subtitle.classList.remove("show");
+
+    countdown.textContent = number;
+
+    timer = setInterval(() => {
+
+        number--;
+
+        if (number > 0) {
+
+            countdown.textContent = number;
+
+        } else {
+
+            clearInterval(timer);
+
+            countdown.style.display = "none";
+
+            birthday.classList.add("show");
+            subtitle.classList.add("show");
+
+        }
+
+    }, 1000);
+}
+
+replay.addEventListener("click", startCountdown);
+
+startCountdown();
