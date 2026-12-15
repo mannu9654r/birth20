@@ -1,0 +1,9 @@
+*{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#08060d;font-family:Arial,Helvetica,sans-serif}
+.screen{position:relative;width:100%;height:100%;min-height:420px;display:grid;place-items:center;isolation:isolate;background:radial-gradient(ellipse at center,#241020 0%,#100914 48%,#07060b 100%)}
+#matrix{position:absolute;inset:0;width:100%;height:100%;z-index:-1}.glow{position:absolute;width:min(80vw,680px);aspect-ratio:1;border-radius:50%;background:#ff1688;filter:blur(110px);opacity:.12;z-index:-1}
+.message{text-align:center;padding:24px;width:100%}.countdown{color:#ff8ac6;font-size:clamp(130px,30vw,260px);line-height:.95;font-weight:900;text-shadow:0 0 12px #ff4ba8,0 0 35px #ff1688,0 0 75px #ff1688;animation:pop .85s ease both}
+.birthday{display:none;margin:0;color:#ff9bd0;font-size:clamp(38px,9vw,100px);font-weight:900;letter-spacing:.08em;text-shadow:0 0 10px #ff4ba8,0 0 28px #ff1688,0 0 65px #ff1688;animation:reveal 1.2s ease both}
+.subtitle{display:none;color:#ffe2f1;font-size:clamp(14px,2.5vw,22px);letter-spacing:.16em;margin-top:18px;animation:reveal 1.5s ease both}
+.replay{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);border:1px solid #ff6ab5;border-radius:999px;color:#ffd8eb;background:rgba(35,9,27,.72);padding:11px 20px;font-size:14px;cursor:pointer;backdrop-filter:blur(8px)}
+.replay:hover{background:rgba(255,22,136,.25)}@keyframes pop{0%{transform:scale(.45);opacity:0}55%{transform:scale(1.12);opacity:1}100%{transform:scale(1);opacity:1}}
+@keyframes reveal{from{transform:scale(.75);opacity:0;filter:blur(10px)}to{transform:scale(1);opacity:1;filter:blur(0)}}
